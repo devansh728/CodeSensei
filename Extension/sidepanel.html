@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeSensei</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 h-screen flex flex-col">
+    <!-- Header -->
+    <header class="bg-indigo-600 text-white p-4 shadow-lg">
+        <h1 class="text-xl font-bold">CodeSensei</h1>
+        <p class="text-sm opacity-80">Your AI Coding Mentor</p>
+    </header>
+
+    <!-- Chat Container -->
+    <div id="chat-container" class="flex-grow p-4 overflow-y-auto space-y-4">
+        <!-- Messages will be inserted here -->
+        <div class="bg-white p-4 rounded-lg shadow">
+            <p class="text-gray-700">Welcome to CodeSensei! How can I help you learn today?</p>
+        </div>
+    </div>
+
+    <!-- Screenshot Preview -->
+    <div id="screenshot-preview-container" class="hidden mx-4 mb-2">
+        <div class="relative inline-block">
+            <img id="screenshot-preview" class="max-h-32 rounded-lg border-2 border-indigo-500" alt="Screenshot preview" />
+            <button id="remove-screenshot" class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center hover:bg-red-600">×</button>
+        </div>
+    </div>
+
+    <!-- Socratic Slider -->
+    <div class="bg-white px-4 py-2 border-t">
+        <div class="flex items-center justify-between mb-1">
+            <label for="socratic-slider" class="text-sm font-medium text-gray-700">Hint Strength:</label>
+            <span id="slider-value" class="text-sm text-indigo-600 font-medium">Hint</span>
+        </div>
+        <input 
+            type="range" 
+            id="socratic-slider" 
+            min="1" 
+            max="4" 
+            value="1"
+            class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+        >
+        <div class="flex justify-between text-xs text-gray-500 mt-1">
+            <span>Hint</span>
+            <span>Question</span>
+            <span>Suggestion</span>
+            <span>Example</span>
+        </div>
+    </div>
+
+    <!-- Input Area -->
+    <footer class="bg-white p-4 border-t shadow-lg">
+        <div class="flex flex-col space-y-2">
+            <div class="flex space-x-2">
+                <textarea
+                    id="prompt-input"
+                    class="flex-grow p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    placeholder="Ask a question..."
+                    rows="2"
+                ></textarea>
+                <div class="flex flex-col space-y-2">
+                    <button
+                        id="send-button"
+                        class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors"
+                    >
+                        Send
+                    </button>
+                </div>
+            </div>
+            <div class="flex space-x-2">
+                <button
+                    id="record-button"
+                    class="flex items-center justify-center bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-lg transition-colors"
+                >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path>
+                    </svg>
+                    <span class="ml-1">Record</span>
+                </button>
+                <button
+                    id="screenshot-button"
+                    class="flex items-center justify-center bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-lg transition-colors"
+                >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                    <span class="ml-1">Screenshot</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Hidden Canvas for Screenshot Processing -->
+    <canvas id="screenshot-canvas" class="hidden"></canvas>
+
+    <script src="sidepanel.js"></script>
+</body>
+</html>
